@@ -92,6 +92,17 @@ export default function Explorer() {
         <label className="check">
           <input type="checkbox" checked={filters.flagged} onChange={setF('flagged')} /> Flagged only
         </label>
+        {(search || filters.department || filters.category || filters.status || filters.flagged) && (
+          <button
+            className="btn btn-ghost"
+            onClick={() => {
+              setSearch('');
+              setFilters({ department: '', category: '', status: '', flagged: false });
+            }}
+          >
+            Clear filters
+          </button>
+        )}
       </div>
 
       <ErrorBanner message={error} />
