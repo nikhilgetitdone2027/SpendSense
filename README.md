@@ -6,13 +6,13 @@ It replaces a manual Excel check that took two people three days every month.
 
 ## Team
 
-| Member | GitHub username | Module owned | Main files |
-|---|---|---|---|
-| Member 1 | [@nikhilgetitdone2027](https://github.com/nikhilgetitdone2027) | Upload & Overview, data loading, AI auto-categorise | `server/db.js`, `server/index.js`, `server/routes/upload.js`, `server/routes/categorise.js`, `client/src/pages/Upload.jsx`, `client/src/App.jsx` |
-| Member 2 | [@17AnkitSingh17](https://github.com/17AnkitSingh17) | Spend Dashboard (+ AI CFO summary) | `server/analytics.js`, `server/routes/stats.js`, `server/routes/summary.js`, `client/src/pages/Dashboard.jsx` |
-| Member 3 | [@40jujutsu](https://github.com/40jujutsu) | Claims Explorer | `server/routes/claims.js`, `client/src/pages/Explorer.jsx`, `client/src/components/ClaimDrawer.jsx` |
-| Member 4 | [@SwatiKumari04](https://github.com/SwatiKumari04) | Policy Review (business rules, duplicate check, approve/reject) | `server/rules.js`, `server/policy.js`, `server/routes/review.js`, `client/src/pages/PolicyReview.jsx`, `client/src/components/FlagBadge.jsx` |
-| Member 5 | [@VashisthX](https://github.com/VashisthX) | Ask SpendSense (AI chat) + shared LLM client | `server/llm.js`, `server/routes/ask.js`, `client/src/pages/Ask.jsx`, `client/src/components/ChatMessage.jsx` |
+| Member | GitHub username | Module owned |
+|---|---|---|
+| Nikhil | `@nikhilgetitdone2027` | Upload & Overview, data loading, AI auto-categorise |
+| Ankit | `@17AnkitSingh17` | Spend Dashboard (+ CFO summary stretch) |
+| saurabh | `@40jujutsu` | Claims Explorer |
+| Swati | `@SwatiKumari04` | Policy Review (rules, duplicate check, approve/reject) |
+| Harshit | `@VashisthX` | Ask SpendSense (AI chat) + shared LLM client |
 
 ## Screens
 
