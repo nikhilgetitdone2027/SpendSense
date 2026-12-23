@@ -1,0 +1,75 @@
+/* Owner: Member 4 */
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin: 8px 0 16px;
+}
+
+.tab {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.tab.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.review-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+.review-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.review-amount {
+  font-weight: 700;
+  font-size: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.review-card textarea {
+  width: 100%;
+  margin-top: 8px;
+  box-sizing: border-box;
+}
+
+.review-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.review-decided {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.btn.btn-approve {
+  background: #0a8a1f;
+  color: #fff;
+  border-color: #0a8a1f;
+}
+
+.btn.btn-reject {
+  background: #c8322b;
+  color: #fff;
+  border-color: #c8322b;
+}
