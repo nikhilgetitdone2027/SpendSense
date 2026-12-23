@@ -1,0 +1,42 @@
+# SpendSense module ownership
+* @nikhilgetitdone2027
+
+/client/src/pages/Upload.jsx @nikhilgetitdone2027
+/client/src/components/NavBar.jsx @nikhilgetitdone2027
+/client/src/api/uploadApi.js @nikhilgetitdone2027
+/client/src/api/http.js @nikhilgetitdone2027
+/server/db.js @nikhilgetitdone2027
+/server/index.js @nikhilgetitdone2027
+/server/routes/upload.js @nikhilgetitdone2027
+/server/routes/categorise.js @nikhilgetitdone2027
+
+/client/src/pages/Dashboard.jsx @17AnkitSingh17
+/client/src/components/FilterBar.jsx @17AnkitSingh17
+/client/src/components/KpiCard.jsx @17AnkitSingh17
+/client/src/api/statsApi.js @17AnkitSingh17
+/server/analytics.js @17AnkitSingh17
+/server/routes/stats.js @17AnkitSingh17
+/server/routes/summary.js @17AnkitSingh17
+/server/tests/analytics.test.js @17AnkitSingh17
+/slides/ @17AnkitSingh17
+
+/client/src/pages/Explorer.jsx @40jujutsu
+/client/src/components/ClaimDrawer.jsx @40jujutsu
+/client/src/api/claimsApi.js @40jujutsu
+/server/routes/claims.js @40jujutsu
+
+/client/src/pages/PolicyReview.jsx @SwatiKumari04
+/client/src/components/FlagBadge.jsx @SwatiKumari04
+/client/src/api/reviewApi.js @SwatiKumari04
+/server/policy.js @SwatiKumari04
+/server/rules.js @SwatiKumari04
+/server/routes/review.js @SwatiKumari04
+/server/tests/rules.test.js @SwatiKumari04
+/server/data/expense_policy.csv @SwatiKumari04
+
+/client/src/pages/Ask.jsx @VashisthX
+/client/src/components/ChatMessage.jsx @VashisthX
+/client/src/components/ErrorBanner.jsx @VashisthX
+/client/src/api/askApi.js @VashisthX
+/server/llm.js @VashisthX
+/server/routes/ask.js @VashisthX
