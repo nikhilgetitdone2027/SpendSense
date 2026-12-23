@@ -27,7 +27,7 @@ A web app for a Finance Reviewer to load monthly expense claims, see where the m
 - **Frontend:** React 18 + Vite, React Router, Recharts
 - **Backend:** Node.js 22 + Express
 - **Storage:** SQLite (built into Node 22, `node:sqlite`) — reviews, comments and categories survive a page refresh and a server restart
-- **LLM:** Anthropic Claude via the official `@anthropic-ai/sdk`, called **only from the server** (the key never reaches the browser)
+- **LLM:** Groq (default model `llama-3.3-70b-versatile`) via the official `groq-sdk`, called **only from the server** (the key never reaches the browser)
 
 ## Run it locally
 
@@ -37,7 +37,7 @@ Requires **Node.js 22.13 or newer** (`node -v`).
 # 1. Server
 cd server
 npm install
-cp .env.example .env        # then put your key in .env: ANTHROPIC_API_KEY=...
+cp .env.example .env        # then put your key in .env: GROQ_API_KEY=gsk_...  (get one at console.groq.com/keys)
 npm run dev                 # http://localhost:5000
 
 # 2. Client (second terminal)
@@ -80,7 +80,7 @@ A claim can have several flags; each shows its own reason.
 2. **Ask SpendSense** (`server/routes/ask.js`): the LLM turns the question into a JSON calculation plan → the server validates it (allow-listed functions, filter values must exist in the data) → `server/analytics.js` computes the numbers (the same functions the dashboard uses) → the LLM explains the result. The LLM never calculates numbers.
 3. **Stretch — CFO summary** (`server/routes/summary.js`): one paragraph for a chosen month, written only from computed facts.
 
-**Error handling** (`server/llm.js`): timeouts, rate limits, a missing or invalid key, network errors, refusals, cut-off and malformed output all become a readable message in the UI; the app never crashes. If the explanation step fails, Ask SpendSense still shows the calculated numbers.
+**Error handling** (`server/llm.js`): timeouts, rate limits, a missing or invalid key, an unknown model, network errors, Groq server errors, cut-off and malformed output all become a readable message in the UI; the app never crashes. If the explanation step fails, Ask SpendSense still shows the calculated numbers.
 
 ## Decisions
 

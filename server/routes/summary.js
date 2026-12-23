@@ -28,7 +28,7 @@ router.post('/summary', async (req, res) => {
   const result = await callLLM({
     system: 'You write concise finance summaries for a CFO. Use only the numbers given. Amounts are Indian Rupees (₹).',
     prompt: `Write ONE paragraph (4-6 sentences) summarising expense claims for ${month}. Mention total spend, the biggest category and department, notable employees, and policy flags still pending review. Use only these facts:\n${JSON.stringify(facts)}`,
-    maxTokens: 2000,
+    maxTokens: 800,
   });
   if (!result.ok) return res.status(502).json({ error: result.userMessage, facts });
   res.json({ summary: result.text, facts });

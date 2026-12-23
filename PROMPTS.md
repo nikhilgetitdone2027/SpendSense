@@ -1,6 +1,6 @@
 # PROMPTS.md — LLM prompts used at runtime
 
-Every LLM call goes through `server/llm.js` (model `claude-opus-5-5` by default, override with `LLM_MODEL`; effort `low`, 30 s timeout, 1 retry; server-side fallback model enabled if the primary model declines).
+Every LLM call goes through `server/llm.js`, which uses the official `groq-sdk`: model `llama-3.3-70b-versatile` by default (override with `LLM_MODEL`), temperature 0.2, a 30 s timeout and 1 retry. The plan and categorise calls use Groq JSON mode (`response_format: json_object`).
 The LLM **never calculates numbers**. Code calculates; the LLM categorises, chooses a calculation, or writes text.
 
 ---
@@ -25,7 +25,7 @@ Allowed categories (use the exact spelling):
 - Client Entertainment
 
 For each claim below, choose the single best category from the allowed list, based on the merchant and description.
-Reply with a JSON array like [{"claim_id": "CLM0000", "category": "Meals", "reason": "short reason"}].
+Reply with a JSON object like {"suggestions": [{"claim_id": "CLM0000", "category": "Meals", "reason": "short reason"}]}.
 
 Claims:
 CLM1032 | merchant: Zomato | description: Working lunch | amount: ₹340
@@ -33,7 +33,7 @@ CLM1032 | merchant: Zomato | description: Working lunch | amount: ₹340
 ```
 
 **Why:** one call for all uncategorised claims (fast, cheap). The allowed list is in the prompt so the model picks from known categories.
-**Guardrails in code:** the reply must parse as a JSON array; each item must name a pending claim_id and a category from the allowed list. Anything else is dropped and the reviewer is told to pick that claim manually. The suggestion is stored separately (`ai_suggested_category`) and becomes the real category only when the reviewer accepts it.
+**Guardrails in code:** the reply must parse as JSON with a `suggestions` array; each item must name a pending claim_id and a category from the allowed list. Anything else is dropped and the reviewer is told to pick that claim manually. The suggestion is stored separately (`ai_suggested_category`) and becomes the real category only when the reviewer accepts it.
 
 ---
 
@@ -109,7 +109,9 @@ category and department, notable employees, and policy flags still pending revie
 |---|---|
 | Timeout | The AI took too long to respond (timeout). Please try again. |
 | Rate limit (429) | The AI service is busy (rate limit reached). Wait a few seconds and try again. |
-| Missing or invalid key | The AI API key is missing or invalid. Set ANTHROPIC_API_KEY in server/.env and restart the server. |
+| Missing key | The Groq API key is missing. Set GROQ_API_KEY in server/.env and restart the server. |
+| Invalid key (401) | The Groq API key is invalid. Check GROQ_API_KEY in server/.env and restart the server. |
+| Unknown model (404) | The AI model was not found. Set LLM_MODEL in server/.env to a model your Groq account offers. |
 | No network | Could not reach the AI service. Check your internet connection. |
-| Refusal | The AI declined to answer this request. Try rephrasing it. |
+| Groq server error (5xx) | The AI service is having problems right now. Please try again in a moment. |
 | Cut off / empty / not JSON | The AI response was cut off… / returned an empty answer… / returned an answer in an unexpected format… |

@@ -99,7 +99,8 @@ router.post('/ask', async (req, res) => {
   const planned = await callLLM({
     system: 'You convert questions into calculation plans. Reply with JSON only.',
     prompt: planPrompt(question, opts),
-    maxTokens: 2000,
+    maxTokens: 500,
+    json: true,
   });
   if (!planned.ok) return res.status(502).json({ error: planned.userMessage });
 
@@ -118,7 +119,7 @@ router.post('/ask', async (req, res) => {
   const explained = await callLLM({
     system: 'You are SpendSense, a finance assistant. Answer in 1-3 short sentences using ONLY the numbers in the result. Amounts are Indian Rupees; format like ₹12,345. Never invent numbers. Rejected claims are excluded from spend.',
     prompt: `Question: ${question}\nCalculation: ${JSON.stringify(checked.plan)}\nResult: ${JSON.stringify(result)}`,
-    maxTokens: 2000,
+    maxTokens: 500,
   });
   if (!explained.ok) {
     // numbers are still correct — show them even if the explanation failed

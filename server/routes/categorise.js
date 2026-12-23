@@ -36,12 +36,15 @@ router.post('/categorise', async (req, res) => {
     prompt:
       `Allowed categories (use the exact spelling):\n${ALLOWED_CATEGORIES.map((c) => `- ${c}`).join('\n')}\n\n` +
       `For each claim below, choose the single best category from the allowed list, based on the merchant and description.\n` +
-      `Reply with a JSON array like [{"claim_id": "CLM0000", "category": "Meals", "reason": "short reason"}].\n\n` +
+      `Reply with a JSON object like {"suggestions": [{"claim_id": "CLM0000", "category": "Meals", "reason": "short reason"}]}.\n\n` +
       `Claims:\n${lines.join('\n')}`,
+    maxTokens: 2000,
+    json: true,
   });
   if (!result.ok) return res.status(502).json({ error: result.userMessage });
 
-  const parsed = parseJson(result.text);
+  const data = parseJson(result.text);
+  const parsed = Array.isArray(data) ? data : data && data.suggestions;
   if (!Array.isArray(parsed)) {
     return res.status(502).json({ error: 'The AI returned an answer in an unexpected format. Please try again or pick categories manually.' });
   }
