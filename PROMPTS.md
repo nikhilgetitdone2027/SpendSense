@@ -115,3 +115,6 @@ category and department, notable employees, and policy flags still pending revie
 | No network | Could not reach the AI service. Check your internet connection. |
 | Groq server error (5xx) | The AI service is having problems right now. Please try again in a moment. |
 | Cut off / empty / not JSON | The AI response was cut off… / returned an empty answer… / returned an answer in an unexpected format… |
+
+## Tested
+- "Which department spent the most on meals in October?" → Finance, ₹4,190 (matches Dashboard, Month = Oct 2026)

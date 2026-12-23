@@ -9,6 +9,8 @@ const EXAMPLES = [
   'Who are the top 3 spenders in Engineering?',
   'How much did we spend on hotels each month?',
   'How many flagged claims are still pending?',
+  'What is our total spend in November?',
+  'How much did Sales spend in each category?',
 ];
 
 const STORAGE_KEY = 'spendsense-chat';
