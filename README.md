@@ -2,15 +2,7 @@
 
 A web app for a Finance Reviewer to load monthly expense claims, see where the money goes, automatically flag claims that break policy, approve or reject them, and ask questions about spending in plain English.
 
-## Team
 
-| Member | GitHub username | Module owned |
-|---|---|---|
-| _Name 1_ | `@username1` | Upload & Overview, data loading, AI auto-categorise |
-| _Name 2_ | `@username2` | Spend Dashboard (+ CFO summary stretch) |
-| _Name 3_ | `@username3` | Claims Explorer |
-| _Name 4_ | `@username4` | Policy Review (rules, duplicate check, approve/reject) |
-| _Name 5_ | `@username5` | Ask SpendSense (AI chat) + shared LLM client |
 
 ## Screens
 
