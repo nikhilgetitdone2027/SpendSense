@@ -1,0 +1,22 @@
+/* Owner: Member 2 */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 16px;
+}
+
+.chart-tip {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.summary {
+  line-height: 1.6;
+  background: var(--bg);
+  padding: 12px 16px;
+  border-radius: 8px;
+}
