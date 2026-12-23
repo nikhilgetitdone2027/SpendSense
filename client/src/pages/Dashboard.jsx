@@ -99,6 +99,7 @@ export default function Dashboard() {
         <KpiCard label="Total spend" value={inr(t.amount)} />
         <KpiCard label="Claims" value={t.count} />
         <KpiCard label="Average claim" value={inr(t.average)} />
+        <KpiCard label="Departments in view" value={data.byDepartment.length} hint={`${data.topEmployees.length} top spenders shown`} />
         <KpiCard label="Top category" value={data.byCategory[0] ? data.byCategory[0].key : '—'} hint={data.byCategory[0] && inr(data.byCategory[0].amount)} />
       </div>
 
