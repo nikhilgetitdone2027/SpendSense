@@ -1,0 +1,20 @@
+{
+  "name": "spendsense-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SpendSense API: expense claim loading, policy rules, analytics and AI features",
+  "main": "index.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning index.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch index.js",
+    "test": "node --test \"tests/*.test.js\""
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "latest",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2"
+  }
+}

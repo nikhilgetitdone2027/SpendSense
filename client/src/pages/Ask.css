@@ -1,0 +1,95 @@
+/* Owner: Member 5 */
+.chat {
+  min-height: 360px;
+  max-height: 60vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bubble {
+  max-width: 80%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  line-height: 1.5;
+}
+
+.bubble p {
+  margin: 0 0 6px;
+}
+
+.bubble-user {
+  align-self: flex-end;
+  background: var(--primary);
+  color: #fff;
+}
+
+.bubble-ai {
+  align-self: flex-start;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.bubble-error {
+  background: #fdecea;
+  border-color: #f5c2bd;
+  color: #8a1c14;
+}
+
+.typing {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.warn {
+  color: #8a5a00;
+}
+
+.mini {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mini-table {
+  font-size: 13px;
+  border-collapse: collapse;
+  margin-top: 4px;
+}
+
+.mini-table th,
+.mini-table td {
+  padding: 3px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.examples {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.chat-input {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.chat-input input {
+  flex: 1;
+}
